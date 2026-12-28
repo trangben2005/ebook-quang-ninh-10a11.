@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai | E-book 10A11</title>
+  <title>Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai | 广宁：迈向璀璨未来 | Tổ 2 – 10A11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #fbf8f1;
@@ -23,7 +23,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at 20% 10%, #1e3b49 0%, #0f1c25 55%, #091118 100%);
       color: var(--ink);
       min-height: 100vh;
@@ -33,6 +33,10 @@
       padding: 14px 12px 24px;
       overflow-x: hidden;
       position: relative;
+    }
+
+    .lang-zh {
+      font-family: 'Noto Sans SC', 'Be Vietnam Pro', system-ui, sans-serif;
     }
 
     #ambientCanvas {
@@ -62,10 +66,11 @@
     }
 
     .brand {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.02em;
       color: #e8d3a1;
+      line-height: 1.35;
     }
 
     .toolbar-actions {
@@ -354,18 +359,20 @@
     }
 
     h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(1.46rem, 2.9vw, 2rem);
       color: var(--teal-dark);
-      line-height: 1.2;
+      line-height: 1.24;
       margin-bottom: 4px;
     }
 
-    .subtitle-en {
-      font-size: 0.95rem;
-      font-style: italic;
+    .subtitle-zh {
+      font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      font-weight: 600;
       color: var(--teal);
       margin-bottom: 14px;
+      letter-spacing: 0.04em;
     }
 
     .divider {
@@ -437,8 +444,11 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 8px;
-      line-height: 1.45;
+      line-height: 1.5;
       padding: 0 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .text-col {
@@ -446,10 +456,10 @@
       flex-direction: column;
       gap: 12px;
       font-size: 0.94rem;
-      line-height: 1.68;
+      line-height: 1.72;
     }
 
-    .card-vi, .card-en {
+    .card-vi, .card-zh {
       background: rgba(255, 255, 255, 0.78);
       border-left: 3px solid var(--teal);
       padding: 12px 14px;
@@ -457,16 +467,16 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card-vi:hover, .card-en:hover {
+    .card-vi:hover, .card-zh:hover {
       transform: translateX(3px);
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
-    .card-en {
+    .card-zh {
       border-left-color: var(--gold);
-      font-style: italic;
-      color: #334155;
-      font-size: 0.9rem;
+      color: #293548;
+      font-size: 0.93rem;
+      line-height: 1.78;
     }
 
     .badge {
@@ -479,7 +489,7 @@
       margin-bottom: 4px;
     }
 
-    .card-en .badge { color: #9c7118; }
+    .card-zh .badge { color: #9c7118; }
 
     .toc-grid {
       display: grid;
@@ -530,8 +540,8 @@
     .toc-item small {
       display: block;
       color: var(--muted);
-      font-style: italic;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      margin-top: 2px;
     }
 
     .palette-row {
@@ -592,16 +602,24 @@
     }
 
     .book-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-size: 1.95rem;
       margin: 14px 0 6px;
       color: #fff;
+      line-height: 1.25;
+    }
+
+    .book-card .book-sub {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      color: #e8c776;
+      margin-bottom: 10px;
     }
 
     .book-card p {
       font-size: 0.88rem;
       color: #dbeafe;
-      line-height: 1.55;
+      line-height: 1.62;
     }
 
     .closing-box {
@@ -618,10 +636,10 @@
     }
 
     .closing-box blockquote {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-size: clamp(1.14rem, 2.2vw, 1.48rem);
       color: #f6df9d;
-      line-height: 1.45;
+      line-height: 1.5;
       border-left: 3px solid var(--gold);
       padding-left: 16px;
     }
@@ -634,14 +652,15 @@
       background: rgba(255, 255, 255, 0.08);
       padding: 14px 16px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      line-height: 1.6;
+      font-size: 0.88rem;
+      line-height: 1.65;
     }
 
     .page-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-top: 18px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
@@ -649,8 +668,10 @@
       color: var(--muted);
     }
 
-    body[data-lang="vi"] .lang-en { display: none !important; }
-    body[data-lang="en"] .lang-vi { display: none !important; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
+    body[data-lang="both"] .slash-both::before { content: " / "; opacity: 0.6; }
 
     .nav-bar {
       width: 100%;
@@ -750,6 +771,7 @@
       margin-top: 12px;
       text-align: center;
       max-width: 720px;
+      line-height: 1.5;
     }
 
     .lightbox-close {
@@ -782,6 +804,7 @@
       .split, .toc-grid { grid-template-columns: 1fr; }
       .book { min-height: 520px; }
       .cover-img { max-height: 400px; }
+      .nav-btn { padding: 8px 13px; font-size: 0.82rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -802,13 +825,16 @@
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
   <div class="toolbar">
-    <div class="brand">E-book Song Ngữ • Lớp 10A11 – THPT Trần Phú</div>
+    <div class="brand">
+      <span class="lang-vi">E-book Song Ngữ Việt – Trung • Tổ 2 – 10A11, THPT Trần Phú</span>
+      <span class="lang-zh"><span class="sep-both"></span>越中双语电子画册 • 陈富高中 10A11班 第二组</span>
+    </div>
     <div class="toolbar-actions">
-      <button class="auto-btn" id="autoBtn" onclick="toggleAutoPlay()">▶ Tự động</button>
-      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ">
-        <button class="lang-btn active" data-set-lang="both">Song ngữ</button>
+      <button class="auto-btn" id="autoBtn" onclick="toggleAutoPlay()">▶ Tự động / 自动</button>
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ / 选择语言">
+        <button class="lang-btn active" data-set-lang="both">Song ngữ / 双语</button>
         <button class="lang-btn" data-set-lang="vi">Tiếng Việt</button>
-        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="zh">中文</button>
       </div>
     </div>
   </div>
@@ -817,82 +843,135 @@
     <div class="book" id="book">
       <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 
+      <!-- TRANG 1: BÌA -->
       <section class="page cover-page active" data-page="1">
         <div class="cover-wrap tilt-target">
-          <img src="bia.png" alt="Bìa E-book Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai" class="cover-img zoomable" data-caption="Bìa E-book: Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai" onerror="handleImgErr(this)" />
+          <img
+            src="bia.png"
+            alt="Bìa E-book Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai / 广宁：迈向璀璨未来"
+            class="cover-img zoomable"
+            data-cap-vi="Bìa E-book: Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai (Tổ 2 – 10A11, Trường THPT Trần Phú)"
+            data-cap-zh="封面：《广宁：迈向璀璨未来》（陈富高中 10A11班 第二组）"
+            onerror="handleImgErr(this)"
+          />
         </div>
         <button class="cover-cta" onclick="goToPage(2)">
-          <span class="lang-vi">Mở sách & Khám phá</span>
-          <span class="lang-en">Open & Explore</span> →
+          <span class="lang-vi">Mở sách &amp; Khám phá</span>
+          <span class="lang-zh"><span class="sep-both"></span>翻阅画册</span> →
         </button>
       </section>
 
+      <!-- TRANG 2: LỜI NGỎ & MỤC LỤC -->
       <section class="page" data-page="2">
         <div>
-          <div class="eyebrow reveal d1">Lời mở đầu • Introduction</div>
-          <h2 class="lang-vi reveal d2">Lời Ngỏ & Hành Trình Trang Sách</h2>
-          <div class="subtitle-en lang-en reveal d2">Preface & Journey Through the Pages</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Lời mở đầu</span>
+            <span class="lang-zh"><span class="sep-both"></span>卷首语 • 导读</span>
+          </div>
+          <h2 class="lang-vi reveal d2">Lời Ngỏ &amp; Hành Trình Trang Sách</h2>
+          <div class="subtitle-zh lang-zh reveal d2">卷首语与画册导览</div>
           <div class="divider"></div>
 
           <div class="text-col">
             <div class="card-vi lang-vi reveal d3">
               <span class="badge">Tiếng Việt</span>
-              <p>Với chủ đề <strong>“Em vẽ thành phố Quảng Ninh”</strong>, ấn phẩm điện tử này được nhóm học sinh lớp 10A11 (Trường THPT Trần Phú) thực hiện như một cuốn artbook nhỏ gửi gắm tình yêu quê hương. Qua từng nét cọ màu nước, góc nhìn nhiếp ảnh và trang sách di sản, chúng mình muốn kể câu chuyện về một Quảng Ninh vừa trầm lắng chiều sâu lịch sử vùng mỏ, vừa căng tràn sức sống xanh và khát vọng hội nhập của tuổi trẻ.</p>
+              <p>Với chủ đề <strong>“Em vẽ thành phố Quảng Ninh”</strong>, ấn phẩm điện tử này được <strong>Tổ 2 – Lớp 10A11 (Trường THPT Trần Phú)</strong> thực hiện như một cuốn artbook nhỏ gửi gắm tình yêu quê hương. Qua từng nét cọ màu nước, góc nhìn nhiếp ảnh và trang sách di sản, chúng mình muốn kể câu chuyện về một Quảng Ninh vừa trầm lắng chiều sâu lịch sử vùng mỏ, vừa căng tràn sức sống xanh và khát vọng hội nhập của tuổi trẻ.</p>
             </div>
-            <div class="card-en lang-en reveal d4">
-              <span class="badge">English</span>
-              <p>Inspired by the theme <strong>“Drawing Quang Ninh City”</strong>, this digital artbook was created by students of Class 10A11 (Tran Phu High School) as a heartfelt tribute to our homeland. Through watercolor brushstrokes, photography, and literary reflection, we share the story of a province rooted in proud mining heritage yet rising dynamically toward a greener, brighter future.</p>
+            <div class="card-zh lang-zh reveal d4">
+              <span class="badge">简体中文</span>
+              <p>围绕<strong>“我画广宁城”</strong>这一主题，本电子画册由<strong>陈富高中 10A11班 第二组</strong>同学共同创作，倾注着我们对家乡的深情。透过水彩笔触、摄影镜头与经典书页，我们希望讲述一个既承载矿区深厚历史、又洋溢着绿色生机与青春远大抱负的广宁故事。</p>
             </div>
           </div>
 
           <div class="palette-row reveal d5">
-            <div class="swatch"><span class="dot" style="background:#0e727c"></span><span class="lang-vi">Xanh vịnh di sản</span><span class="lang-en">Heritage Bay Teal</span></div>
-            <div class="swatch"><span class="dot" style="background:#c6922c"></span><span class="lang-vi">Vàng bình minh & cổng trường</span><span class="lang-en">Sunrise & Campus Gold</span></div>
-            <div class="swatch"><span class="dot" style="background:#b83b33"></span><span class="lang-vi">Đỏ khát vọng tuổi trẻ</span><span class="lang-en">Youth Aspiration Crimson</span></div>
+            <div class="swatch"><span class="dot" style="background:#0e727c"></span><span class="lang-vi">Xanh vịnh di sản</span><span class="lang-zh"><span class="sep-both"></span>遗产碧湾青</span></div>
+            <div class="swatch"><span class="dot" style="background:#c6922c"></span><span class="lang-vi">Vàng bình minh &amp; cổng trường</span><span class="lang-zh"><span class="sep-both"></span>晨曦校门金</span></div>
+            <div class="swatch"><span class="dot" style="background:#b83b33"></span><span class="lang-vi">Đỏ khát vọng tuổi trẻ</span><span class="lang-zh"><span class="sep-both"></span>青春梦想红</span></div>
           </div>
 
           <div class="toc-grid">
             <button class="toc-item" onclick="goToPage(3)">
-              <span><span class="num">03</span><strong>Tranh vẽ tay chủ đạo</strong><small>Main Hand-Drawn Artwork</small></span> →
+              <span>
+                <span class="num">03</span>
+                <strong class="lang-vi">Tranh vẽ tay chủ đạo</strong>
+                <small class="lang-zh">主视觉手绘作品</small>
+              </span> →
             </button>
             <button class="toc-item" onclick="goToPage(4)">
-              <span><span class="num">04</span><strong>Toàn cảnh Vịnh Hạ Long</strong><small>Panoramic Bay & Coastal Life</small></span> →
+              <span>
+                <span class="num">04</span>
+                <strong class="lang-vi">Toàn cảnh Vịnh Hạ Long</strong>
+                <small class="lang-zh">下龙湾全景与海滨生活</small>
+              </span> →
             </button>
             <button class="toc-item" onclick="goToPage(5)">
-              <span><span class="num">05</span><strong>Nhịp sống trên vịnh ngọc</strong><small>Cruising the Emerald Waters</small></span> →
+              <span>
+                <span class="num">05</span>
+                <strong class="lang-vi">Nhịp sống trên vịnh ngọc</strong>
+                <small class="lang-zh">碧波上的文旅律动</small>
+              </span> →
             </button>
             <button class="toc-item" onclick="goToPage(6)">
-              <span><span class="num">06</span><strong>Bình minh & làng chài</strong><small>Misty Dawn & Floating Village</small></span> →
+              <span>
+                <span class="num">06</span>
+                <strong class="lang-vi">Bình minh &amp; làng chài</strong>
+                <small class="lang-zh">晨雾与海上渔村</small>
+              </span> →
             </button>
             <button class="toc-item" onclick="goToPage(7)">
-              <span><span class="num">07</span><strong>Review sách: Vùng mỏ</strong><small>Book Review: The Mining Region</small></span> →
+              <span>
+                <span class="num">07</span>
+                <strong class="lang-vi">Review sách: Vùng mỏ</strong>
+                <small class="lang-zh">书评：《矿区》</small>
+              </span> →
             </button>
             <button class="toc-item" onclick="goToPage(8)">
-              <span><span class="num">08</span><strong>Lời kết & Nhóm tác giả</strong><small>Youth Pledge & Credits</small></span> →
+              <span>
+                <span class="num">08</span>
+                <strong class="lang-vi">Lời kết &amp; Tổ 2 – 10A11</strong>
+                <small class="lang-zh">青春寄语与创作团队</small>
+              </span> →
             </button>
           </div>
         </div>
         <div class="page-foot">
-          <span>Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai</span>
-          <span>Trang 2 / 8</span>
+          <span>
+            <span class="lang-vi">Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai</span>
+            <span class="lang-zh"><span class="sep-both"></span>广宁：迈向璀璨未来</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 2 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 2 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 3: TRANH VẼ TAY GỐC -->
       <section class="page" data-page="3">
         <div>
-          <div class="eyebrow reveal d1">Chương I • Chapter I</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Chương I</span>
+            <span class="lang-zh"><span class="sep-both"></span>第一章</span>
+          </div>
           <h2 class="lang-vi reveal d2">Bức Tranh Chủ Đạo: Khát Vọng Từ Cổng Trường</h2>
-          <div class="subtitle-en lang-en reveal d2">Featured Artwork: Dreams Rising from the School Gate</div>
+          <div class="subtitle-zh lang-zh reveal d2">主题画作：从校门启航的梦想</div>
           <div class="divider"></div>
 
           <div class="split">
             <div class="photo-box contain tilt-target reveal d3">
               <div class="img-wrap">
-                <img src="tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai" class="zoomable" data-caption="Tranh vẽ tay: Quảng Ninh vươn mình rạng rỡ tương lai — Nhóm Dương Linh, Anh Thư, Bùi Trang, Phương Nhi (10A11)." onerror="handleImgErr(this)" />
+                <img
+                  src="tranh-ve.jpg"
+                  alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai"
+                  class="zoomable"
+                  data-cap-vi="Tranh vẽ tay: “Quảng Ninh vươn mình rạng rỡ tương lai” — Tổ 2 (Dương Linh, Anh Thư, Bùi Trang, Phương Nhi), Lớp 10A11, Trường THPT Trần Phú."
+                  data-cap-zh="手绘作品：《广宁：迈向璀璨未来》—— 陈富高中 10A11班 第二组（Dương Linh、Anh Thư、Bùi Trang、Phương Nhi）。"
+                  onerror="handleImgErr(this)"
+                />
               </div>
               <p class="caption">
-                <span class="lang-vi">Tác phẩm vẽ tay: <em>“Quảng Ninh vươn mình rạng rỡ tương lai”</em> — Nhóm Dương Linh, Anh Thư, Bùi Trang, Phương Nhi (10A11).</span>
-                <span class="lang-en">Hand-drawn artwork by Duong Linh, Anh Thu, Bui Trang, Phuong Nhi (Class 10A11).</span>
+                <span class="lang-vi">Tác phẩm vẽ tay: <em>“Quảng Ninh vươn mình rạng rỡ tương lai”</em> — Tổ 2 (Dương Linh, Anh Thư, Bùi Trang, Phương Nhi), 10A11.</span>
+                <span class="lang-zh">手绘作品：《广宁：迈向璀璨未来》—— 第二组（Dương Linh、Anh Thư、Bùi Trang、Phương Nhi），10A11班。</span>
               </p>
             </div>
             <div class="text-col">
@@ -900,34 +979,51 @@
                 <span class="badge">Tiếng Việt</span>
                 <p>Bố cục tranh kết nối ba lớp thời gian và không gian. Phía trên là ngọn hải đăng ven biển, dãy núi đá vôi trập trùng, tuyến cáp treo qua vịnh và nhịp cầu Bãi Cháy vững chãi. Giữa dải lụa đỏ mang dòng chữ chủ đề là những tòa cao ốc hiện đại vươn lên ngay phía sau cổng trường <strong>THPT Trần Phú</strong> quen thuộc. Ở tiền cảnh, đôi bạn học sinh dưới tán hoa đào ngước nhìn lên cao — biểu tượng cho thế hệ trẻ tự tin viết tiếp hành trình của quê hương.</p>
               </div>
-              <div class="card-en lang-en reveal d5">
-                <span class="badge">English</span>
-                <p>The composition weaves together heritage, education, and ambition. Above stand a coastal lighthouse, limestone peaks, cable cars gliding over the bay, and the graceful span of Bai Chay Bridge. Framed by a crimson ribbon, a modern skyline rises behind the golden gate of <strong>Tran Phu High School</strong>. In the foreground, two students beneath peach blossoms look skyward—representing a young generation ready to carry Quang Ninh into the future.</p>
+              <div class="card-zh lang-zh reveal d5">
+                <span class="badge">简体中文</span>
+                <p>画面巧妙串联起历史、校园与未来。上方是海岸灯塔、层峦叠翠的喀斯特群峰、跨越海湾的缆车以及雄伟的拜寨大桥；红色丝带之下，现代化楼群在熟悉的<strong>陈富高中</strong>校门后拔地而起。前景中，桃花树下的两名学生抬头仰望——象征着青年一代满怀自信，续写家乡的崭新篇章。</p>
               </div>
             </div>
           </div>
         </div>
         <div class="page-foot">
-          <span>Tranh vẽ tay số hóa • Digitized Hand-Drawn Art</span>
-          <span>Trang 3 / 8</span>
+          <span>
+            <span class="lang-vi">Tranh vẽ tay số hóa</span>
+            <span class="lang-zh"><span class="sep-both"></span>数字化手绘作品</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 3 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 3 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 4: VỊNH HẠ LONG 1 -->
       <section class="page" data-page="4">
         <div>
-          <div class="eyebrow reveal d1">Chương II • Chapter II</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Chương II</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+          </div>
           <h2 class="lang-vi reveal d2">Sắc Vàng Nắng Ấm Trên Kỳ Quan Thiên Nhiên</h2>
-          <div class="subtitle-en lang-en reveal d2">Golden Sunlight Across the Natural Wonder</div>
+          <div class="subtitle-zh lang-zh reveal d2">暖阳映照下的自然奇观</div>
           <div class="divider"></div>
 
           <div class="split">
             <div class="photo-box tilt-target reveal d3">
               <div class="img-wrap">
-                <img src="halong-1.jpg" alt="Toàn cảnh Vịnh Hạ Long dưới nắng vàng" class="zoomable" data-caption="Toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc Vịnh Hạ Long." onerror="handleImgErr(this)" />
+                <img
+                  src="halong-1.jpg"
+                  alt="Toàn cảnh Vịnh Hạ Long dưới nắng vàng"
+                  class="zoomable"
+                  data-cap-vi="Toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc Vịnh Hạ Long."
+                  data-cap-zh="下龙湾全景：阳光洒在石灰岩岛屿上，与碧蓝海面及沿岸社区交相辉映。"
+                  onerror="handleImgErr(this)"
+                />
               </div>
               <p class="caption">
                 <span class="lang-vi">Góc nhìn toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc, nối liền với dải dân cư ven bờ.</span>
-                <span class="lang-en">Panoramic view of sunlit limestone karsts meeting tranquil waters and the neighboring coastal community.</span>
+                <span class="lang-zh">远眺下龙湾：石灰岩群岛倒映在湛蓝海面上，与沿岸居民区和谐相连。</span>
               </p>
             </div>
             <div class="text-col">
@@ -935,34 +1031,51 @@
                 <span class="badge">Tiếng Việt</span>
                 <p>Hàng nghìn hòn đảo đá vôi lớn nhỏ vươn lên từ mặt vịnh tạo nên đường chân trời không đâu có được. Khi nắng chiếu nghiêng lên vách đá xanh rêu, cả vùng vịnh khoác lên vẻ đẹp vừa hùng vĩ vừa bình yên — nhắc chúng ta rằng giữa nhịp phát triển đô thị sôi động, việc giữ gìn nguyên vẹn vẻ đẹp của di sản thiên nhiên luôn là nền tảng bền vững nhất.</p>
               </div>
-              <div class="card-en lang-en reveal d5">
-                <span class="badge">English</span>
-                <p>Rising across the bay, clusters of limestone islands form an unmistakable horizon. When sunlight warms the mossy cliffs, the landscape balances grandeur with serenity—reminding us that amid rapid urban growth, preserving this natural wonder remains the truest foundation for sustainable development.</p>
+              <div class="card-zh lang-zh reveal d5">
+                <span class="badge">简体中文</span>
+                <p>成百上千座石灰岩岛屿错落耸立于海湾之中，勾勒出独一无二的天际线。当斜阳暖暖洒向覆盖着绿意的岩壁，整片海湾兼备磅礴气势与宁静意境——提醒着我们，在城市蓬勃发展的同时，守护好自然遗产的原真之美，始终是最坚实的可持续发展根基。</p>
               </div>
             </div>
           </div>
         </div>
         <div class="page-foot">
-          <span>Sắc xanh kỳ quan • Emerald Wonder</span>
-          <span>Trang 4 / 8</span>
+          <span>
+            <span class="lang-vi">Sắc xanh kỳ quan</span>
+            <span class="lang-zh"><span class="sep-both"></span>碧湾奇观</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 4 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 4 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 5: VỊNH HẠ LONG 2 -->
       <section class="page" data-page="5">
         <div>
-          <div class="eyebrow reveal d1">Chương II • Chapter II</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Chương II</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+          </div>
           <h2 class="lang-vi reveal d2">Nhịp Sống Du Lịch Trên Mặt Vịnh Ngọc</h2>
-          <div class="subtitle-en lang-en reveal d2">Vibrant Journeys Upon Emerald Waters</div>
+          <div class="subtitle-zh lang-zh reveal d2">翡翠海湾上的文旅活力</div>
           <div class="divider"></div>
 
           <div class="split">
             <div class="photo-box tilt-target reveal d3">
               <div class="img-wrap">
-                <img src="halong-2.jpg" alt="Tàu du lịch và thuyền buồm nâu trên Vịnh Hạ Long" class="zoomable" data-caption="Tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc." onerror="handleImgErr(this)" />
+                <img
+                  src="halong-2.jpg"
+                  alt="Tàu du lịch và thuyền buồm nâu trên Vịnh Hạ Long"
+                  class="zoomable"
+                  data-cap-vi="Tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc."
+                  data-cap-zh="现代游船与传统棕帆并肩航行在翡翠色的下龙湾水域。"
+                  onerror="handleImgErr(this)"
+                />
               </div>
               <p class="caption">
                 <span class="lang-vi">Những chuyến tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc bích.</span>
-                <span class="lang-en">Modern cruise vessels sailing alongside traditional brown sails across vivid turquoise water.</span>
+                <span class="lang-zh">现代游船与传统棕帆船交织前行，映衬出澄澈的翡翠碧波。</span>
               </p>
             </div>
             <div class="text-col">
@@ -970,34 +1083,51 @@
                 <span class="badge">Tiếng Việt</span>
                 <p>Sự hòa quyện giữa những cánh buồm mang dáng dấp xưa và đoàn tàu du lịch tấp nập là hình ảnh rõ nét nhất về một Quảng Ninh mở cửa đón bạn bè năm châu. Mỗi du khách rời vịnh không chỉ mang theo bức ảnh đẹp, mà còn mang theo ấn tượng về sự hiếu khách, văn minh và ý thức bảo vệ môi trường biển của người dân đất mỏ.</p>
               </div>
-              <div class="card-en lang-en reveal d5">
-                <span class="badge">English</span>
-                <p>Traditional brown sails gliding near modern cruises capture Quang Ninh’s welcoming spirit toward the wider world. Every traveler leaves not only with photographs of turquoise water, but with lasting memories of local hospitality and our community’s growing commitment to clean, responsible tourism.</p>
+              <div class="card-zh lang-zh reveal d5">
+                <span class="badge">简体中文</span>
+                <p>古朴的棕帆与往来如织的现代游船相映成趣，生动展现出广宁面向世界、热情迎客的开放姿态。每一位离开海湾的旅客，带走的不仅是碧海蓝天的美丽影像，更铭记着广宁人民的淳朴好客、文明友善以及守护海洋生态的自觉行动。</p>
               </div>
             </div>
           </div>
         </div>
         <div class="page-foot">
-          <span>Hội nhập & Du lịch xanh • Green Tourism</span>
-          <span>Trang 5 / 8</span>
+          <span>
+            <span class="lang-vi">Hội nhập &amp; Du lịch xanh</span>
+            <span class="lang-zh"><span class="sep-both"></span>开放融合与绿色旅游</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 5 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 5 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 6: VỊNH HẠ LONG 3 -->
       <section class="page" data-page="6">
         <div>
-          <div class="eyebrow reveal d1">Chương II • Chapter II</div>
-          <h2 class="lang-vi reveal d2">Bình Minh Mờ Sương & Hơi Thở Làng Chài</h2>
-          <div class="subtitle-en lang-en reveal d2">Misty Dawn & the Rhythm of Floating Villages</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Chương II</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+          </div>
+          <h2 class="lang-vi reveal d2">Bình Minh Mờ Sương &amp; Hơi Thở Làng Chài</h2>
+          <div class="subtitle-zh lang-zh reveal d2">晨雾微光与海上渔村</div>
           <div class="divider"></div>
 
           <div class="split">
             <div class="photo-box tilt-target reveal d3">
               <div class="img-wrap">
-                <img src="halong-3.jpg" alt="Bình minh trên vịnh Hạ Long với bè nuôi trồng thủy sản" class="zoomable" data-caption="Góc nhìn trên cao cụm bè nổi bình yên giữa nắng sớm trên vịnh Hạ Long." onerror="handleImgErr(this)" />
+                <img
+                  src="halong-3.jpg"
+                  alt="Bình minh trên vịnh Hạ Long với bè nuôi trồng thủy sản"
+                  class="zoomable"
+                  data-cap-vi="Góc nhìn trên cao cụm bè nổi bình yên giữa nắng sớm trên vịnh Hạ Long."
+                  data-cap-zh="俯瞰下龙湾晨曦：避风山湾轻拥着宁静的海上养殖排筏。"
+                  onerror="handleImgErr(this)"
+                />
               </div>
               <p class="caption">
                 <span class="lang-vi">Từ góc nhìn trên cao, vùng vịnh kín gió ôm trọn cụm bè nổi của cư dân miền biển trong ánh nắng ban mai.</span>
-                <span class="lang-en">From above, sheltered limestone ridges embrace floating aquaculture rafts glowing in the morning light.</span>
+                <span class="lang-zh">高空俯瞰，静谧的山湾在晨光中环抱着沿海渔民的浮排。</span>
               </p>
             </div>
             <div class="text-col">
@@ -1005,36 +1135,53 @@
                 <span class="badge">Tiếng Việt</span>
                 <p>Ở góc máy yên ả này, Vịnh Hạ Long hiện lên không chỉ như điểm đến du lịch nổi tiếng mà còn là mái nhà gắn bó bao đời của ngư dân. Khi lớp sương sáng tan dần trên mặt nước lấp lánh, nhịp sống lao động lặng lẽ dưới chân núi đá gợi lên cảm giác thân thương, mộc mạc về con người Quảng Ninh cần cù và bền bỉ.</p>
               </div>
-              <div class="card-en lang-en reveal d5">
-                <span class="badge">English</span>
-                <p>Seen from this peaceful angle, the bay is more than a world-famous landmark—it is a living home for coastal families. As early mist lifts off shimmering water, quiet floating rafts tucked beneath steep hills reflect the patience, warmth, and resilience of Quang Ninh’s people.</p>
+              <div class="card-zh lang-zh reveal d5">
+                <span class="badge">简体中文</span>
+                <p>在这片宁静的镜头里，下龙湾不仅是享誉世界的旅游胜地，更是沿海渔民世世代代相依的家园。随着晨雾在波光粼粼的海面上渐渐散去，石山脚下静谧的劳作身影，传递出广宁人民勤劳坚韧、质朴温暖的品格。</p>
               </div>
             </div>
           </div>
         </div>
         <div class="page-foot">
-          <span>Con người & Biển cả • People & the Sea</span>
-          <span>Trang 6 / 8</span>
+          <span>
+            <span class="lang-vi">Con người &amp; Biển cả</span>
+            <span class="lang-zh"><span class="sep-both"></span>人文与海洋</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 6 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 6 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 7: GÓC ĐỌC & REVIEW SÁCH -->
       <section class="page" data-page="7">
         <div>
-          <div class="eyebrow reveal d1">Góc Đọc & Cảm Nhận • Reading Corner</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Góc Đọc &amp; Cảm Nhận</span>
+            <span class="lang-zh"><span class="sep-both"></span>阅读感悟</span>
+          </div>
           <h2 class="lang-vi reveal d2">Điểm Sách: <em>Vùng Mỏ</em> (Võ Huy Tâm)</h2>
-          <div class="subtitle-en lang-en reveal d2">Book Reflection: “Vung Mo” (The Mining Region) by Vo Huy Tam</div>
+          <div class="subtitle-zh lang-zh reveal d2">经典书评：《矿区》（Vùng mỏ）— 武辉心</div>
           <div class="divider"></div>
 
           <div class="split">
             <div class="book-card tilt-target reveal d3">
               <div>
-                <div class="book-tag">Văn học Việt Nam • Classic Novel</div>
-                <h3>Vùng Mỏ</h3>
-                <p>Tác giả: <strong>Võ Huy Tâm</strong></p>
+                <div class="book-tag">
+                  <span class="lang-vi">Văn học Việt Nam</span>
+                  <span class="lang-zh"><span class="sep-both"></span>越南经典文学</span>
+                </div>
+                <h3 class="lang-vi">Vùng Mỏ</h3>
+                <div class="book-sub lang-zh">《矿区》（Vùng mỏ）</div>
+                <p>
+                  <span class="lang-vi">Tác giả: <strong>Võ Huy Tâm</strong></span>
+                  <span class="lang-zh"><br />作者：<strong>武辉心（Võ Huy Tâm）</strong></span>
+                </p>
               </div>
               <p>
                 <span class="lang-vi">Một trong những trang viết chân thực nhất về đời sống, tình đồng đội và tinh thần kiên cường của người thợ mỏ Quảng Ninh.</span>
-                <span class="lang-en">A classic literary portrait of the hardship, solidarity, and unwavering courage of Quang Ninh’s coal miners.</span>
+                <span class="lang-zh">生动记录广宁矿工生活、战友情谊与不屈精神的经典文学作品。</span>
               </p>
             </div>
             <div class="text-col">
@@ -1042,24 +1189,34 @@
                 <span class="badge">Cảm nhận học sinh</span>
                 <p>Đọc <em>Vùng mỏ</em> giúp thế hệ học sinh hôm nay hiểu rằng vẻ đẹp rực rỡ của cầu Bãi Cháy hay những khu đô thị ven biển hiện tại được bồi đắp từ mồ hôi và ý chí sắt đá của bao lớp người đi trước. Tinh thần <strong>“Kỷ luật và Đồng tâm”</strong> không chỉ nằm trên trang sách cũ — nó vẫn tiếp sức cho cách chúng mình học tập, làm việc nhóm và gìn giữ quê hương mỗi ngày.</p>
               </div>
-              <div class="card-en lang-en reveal d5">
-                <span class="badge">Student Reflection</span>
-                <p>Reading <em>Vung Mo</em> reminds our generation that today’s vibrant bridges and coastal skylines rest upon the grit and solidarity of those who came before us. The miners’ enduring spirit of <strong>“Discipline and Unity”</strong> lives far beyond history pages—guiding how we study, collaborate, and care for our homeland today.</p>
+              <div class="card-zh lang-zh reveal d5">
+                <span class="badge">学生读后感</span>
+                <p>阅读《矿区》让我们深刻体会到，今天拜寨大桥的璀璨灯光与繁华的滨海新城，离不开前辈们用汗水与钢铁般的意志打下的根基。广宁传统的<strong>“纪律与同心”</strong>精神绝不只停留在泛黄的书页里，更激励着我们在日常学习、团队协作与守护家乡中不断前行。</p>
               </div>
             </div>
           </div>
         </div>
         <div class="page-foot">
-          <span>Review sách • Book Review</span>
-          <span>Trang 7 / 8</span>
+          <span>
+            <span class="lang-vi">Review sách</span>
+            <span class="lang-zh"><span class="sep-both"></span>经典书评</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 7 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 7 / 8 页</span>
+          </span>
         </div>
       </section>
 
+      <!-- TRANG 8: LỜI KẾT & TỔ 2 - 10A11 -->
       <section class="page" data-page="8">
         <div>
-          <div class="eyebrow reveal d1">Lời kết • Closing</div>
-          <h2 class="lang-vi reveal d2">Lời Hứa Tuổi Trẻ 10A11</h2>
-          <div class="subtitle-en lang-en reveal d2">A Promise from the Youth of Class 10A11</div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Lời kết</span>
+            <span class="lang-zh"><span class="sep-both"></span>结语</span>
+          </div>
+          <h2 class="lang-vi reveal d2">Lời Hứa Tuổi Trẻ Tổ 2 – 10A11</h2>
+          <div class="subtitle-zh lang-zh reveal d2">10A11班 第二组的青春誓言</div>
           <div class="divider"></div>
         </div>
 
@@ -1067,52 +1224,66 @@
           <blockquote class="lang-vi">
             “Quê hương không chỉ được vẽ bằng sắc màu trên giấy, mà còn được viết tiếp bằng tri thức, lòng tử tế và hành động xanh mỗi ngày của thế hệ trẻ.”
           </blockquote>
-          <blockquote class="lang-en">
-            “A homeland is painted not only with colors on paper, but with the knowledge, kindness, and daily green actions of its young generation.”
+          <blockquote class="lang-zh">
+            “家乡不仅用纸上的色彩描绘，更由青年一代以知识、善意与每一天的绿色行动共同续写。”
           </blockquote>
 
-          <div class="lang-vi" style="font-size:0.93rem; line-height:1.65; color:#e2e8f0;">
+          <div class="lang-vi" style="font-size:0.93rem; line-height:1.68; color:#e2e8f0;">
             Cảm ơn bạn đã lật mở trọn vẹn 8 trang của E-book <strong>“Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai”</strong>. Chúng mình mong rằng dù ở đâu, mỗi người khi nhắc về Quảng Ninh đều thấy ấm áp bởi nghĩa tình vùng mỏ và tự hào trước màu xanh bất tận của vịnh kỳ quan.
           </div>
-          <div class="lang-en" style="font-size:0.9rem; line-height:1.65; color:#cbd5e1; font-style:italic;">
-            Thank you for turning through all 8 pages of <strong>“Quang Ninh: Rising Radiant into the Future.”</strong> We hope these images and words spark pride in our mining heritage and the timeless emerald beauty of our bay.
+          <div class="lang-zh" style="font-size:0.92rem; line-height:1.72; color:#cbd5e1;">
+            感谢您翻阅《<strong>广宁：迈向璀璨未来</strong>》全部8页内容。无论身在何处，愿每一个提起广宁的人，都能感受到矿区深厚的情谊，并为这片奇观碧湾感到由衷自豪。
           </div>
 
           <div class="credits reveal d4">
             <div>
-              <strong>Nhóm tác giả / Authors:</strong><br />
-              Dương Linh • Anh Thư<br />
-              Bùi Trang • Phương Nhi
+              <span class="lang-vi"><strong>Nhóm tác giả:</strong><br />Tổ 2 – Lớp 10A11</span>
+              <span class="lang-zh"><span style="display:block; margin-top:4px;"><strong>创作团队：</strong>10A11班 第二组</span></span>
             </div>
             <div>
-              <strong>Đơn vị / School:</strong><br />
-              Lớp 10A11 — Trường THPT Trần Phú<br />
-              Quảng Ninh, 2026
+              <span class="lang-vi"><strong>Đơn vị:</strong><br />Trường THPT Trần Phú<br />Quảng Ninh, 2026</span>
+              <span class="lang-zh"><span style="display:block; margin-top:4px;"><strong>学校：</strong>陈富高中（广宁，2026）</span></span>
             </div>
           </div>
 
           <div class="reveal d5">
-            <button class="cover-cta" onclick="goToPage(1)">↺ <span class="lang-vi">Xem lại từ trang bìa</span><span class="lang-en">Back to Cover</span></button>
+            <button class="cover-cta" onclick="goToPage(1)">
+              ↺ <span class="lang-vi">Xem lại từ trang bìa</span>
+              <span class="lang-zh"><span class="sep-both"></span>返回封面</span>
+            </button>
           </div>
         </div>
 
         <div class="page-foot">
-          <span>Bìa sau • Back Cover</span>
-          <span>Trang 8 / 8</span>
+          <span>
+            <span class="lang-vi">Bìa sau</span>
+            <span class="lang-zh"><span class="sep-both"></span>封底</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 8 / 8</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 8 / 8 页</span>
+          </span>
         </div>
       </section>
     </div>
   </main>
 
-  <nav class="nav-bar" aria-label="Điều hướng trang sách">
-    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← <span class="lang-vi">Trang trước</span><span class="lang-en">Prev</span></button>
+  <nav class="nav-bar" aria-label="Điều hướng trang sách / 翻页导航">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">
+      ← <span class="lang-vi">Trang trước</span><span class="lang-zh"><span class="slash-both"></span>上一页</span>
+    </button>
     <div class="dots" id="dots"></div>
-    <button class="nav-btn" id="nextBtn" onclick="changePage(1)"><span class="lang-vi">Trang sau</span><span class="lang-en">Next</span> →</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">
+      <span class="lang-vi">Trang sau</span><span class="lang-zh"><span class="slash-both"></span>下一页</span> →
+    </button>
   </nav>
-  <div class="hint">Mẹo: Bấm vào ảnh để phóng to • Phím ← / → hoặc vuốt ngang để lật trang.</div>
+  <div class="hint">
+    <span class="lang-vi">Mẹo: Bấm vào ảnh để phóng to • Phím ← / → hoặc vuốt ngang để lật trang.</span>
+    <span class="lang-zh"><span class="sep-both"></span>提示：点击图片可放大 • 支持方向键 ← / → 或左右滑动翻页。</span>
+  </div>
 
   <div class="lightbox" id="lightbox" onclick="if (event.target === this) closeLightbox()">
-    <button class="lightbox-close" aria-label="Đóng ảnh" onclick="closeLightbox()">×</button>
+    <button class="lightbox-close" aria-label="Đóng / 关闭" onclick="closeLightbox()">×</button>
     <img id="lightboxImg" src="" alt="" />
     <div class="lightbox-cap" id="lightboxCap"></div>
   </div>
@@ -1133,10 +1304,19 @@
     pages.forEach((_, idx) => {
       const btn = document.createElement('button');
       btn.className = 'page-dot' + (idx === 0 ? ' active' : '');
-      btn.setAttribute('aria-label', 'Trang ' + (idx + 1));
+      btn.setAttribute('aria-label', 'Trang ' + (idx + 1) + ' / 第 ' + (idx + 1) + ' 页');
       btn.onclick = () => goToPage(idx + 1);
       dotsWrap.appendChild(btn);
     });
+
+    function updateAutoLabel() {
+      const lang = document.body.dataset.lang || 'both';
+      if (autoTimer) {
+        autoBtn.textContent = lang === 'vi' ? '⏸ Tạm dừng' : (lang === 'zh' ? '⏸ 暂停' : '⏸ Tạm dừng / 暂停');
+      } else {
+        autoBtn.textContent = lang === 'vi' ? '▶ Tự động' : (lang === 'zh' ? '▶ 自动播放' : '▶ Tự động / 自动');
+      }
+    }
 
     function updateControls() {
       Array.from(dotsWrap.children).forEach((d, idx) => {
@@ -1216,19 +1396,21 @@
         clearInterval(autoTimer);
         autoTimer = null;
         autoBtn.classList.remove('playing');
-        autoBtn.textContent = '▶ Tự động';
       } else {
         autoBtn.classList.add('playing');
-        autoBtn.textContent = '⏸ Tạm dừng';
         resetAutoInterval();
       }
+      updateAutoLabel();
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.body.dataset.lang = btn.dataset.setLang;
+        const lang = btn.dataset.setLang;
+        document.body.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'vi';
         document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        updateAutoLabel();
       });
     });
 
@@ -1239,9 +1421,12 @@
     document.querySelectorAll('.zoomable').forEach(img => {
       img.addEventListener('click', () => {
         if (!img.isConnected) return;
+        const lang = document.body.dataset.lang || 'both';
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
-        lightboxCap.textContent = img.dataset.caption || img.alt;
+        const vi = img.dataset.capVi || img.alt;
+        const zh = img.dataset.capZh || '';
+        lightboxCap.textContent = lang === 'vi' ? vi : (lang === 'zh' ? (zh || vi) : (zh ? vi + ' | ' + zh : vi));
         lightbox.classList.add('open');
       });
     });
@@ -1285,7 +1470,7 @@
     function handleImgErr(img) {
       const div = document.createElement('div');
       div.className = 'img-error';
-      div.textContent = 'Không tìm thấy ảnh "' + img.getAttribute('src') + '". Hãy kiểm tra lại tên và đuôi file trên GitHub (phân biệt chữ hoa/thường).';
+      div.textContent = 'Không tìm thấy ảnh "' + img.getAttribute('src') + '" / 未找到图片 "' + img.getAttribute('src') + '". Hãy kiểm tra tên và đuôi file trên GitHub.';
       img.replaceWith(div);
     }
 
@@ -1330,6 +1515,7 @@
     })();
 
     updateControls();
+    updateAutoLabel();
   </script>
 </body>
 </html>
