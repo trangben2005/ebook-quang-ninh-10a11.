@@ -796,6 +796,153 @@
       margin-top: 10px;
     }
 
+    /* Bố cục chi tiết 3 trụ cột (Nguồn gốc / Biến động / Dấu ấn) cho Trang 4, 5, 6 */
+    .heritage-top {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .heritage-top .photo-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .heritage-top .photo-box img {
+      max-height: 250px;
+    }
+
+    .heritage-overview {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, #f5faf9 100%);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--teal);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 0.85rem;
+      line-height: 1.62;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: #e5f3f4;
+      border: 1px solid #c6e2e4;
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .meta-tag.gold {
+      color: #825d10;
+      background: #fbf2db;
+      border-color: #e6d19e;
+    }
+
+    .heritage-overview .ov-zh {
+      font-size: 0.83rem;
+      color: #293548;
+      line-height: 1.68;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(14, 114, 124, 0.12);
+    }
+
+    .pillar-card.gold { border-top-color: var(--gold); }
+    .pillar-card.crimson { border-top-color: var(--crimson); }
+
+    .pillar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+
+    .pillar-card.gold .pillar-title { color: #8c6514; }
+    .pillar-card.crimson .pillar-title { color: #962f28; }
+
+    .pillar-card p.zh-body {
+      font-size: 0.79rem;
+      color: #2d3b4e;
+      line-height: 1.66;
+      padding-top: 6px;
+      border-top: 1px dashed #e5dcc8;
+    }
+
+    .pillar-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pillar-card ul li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .pillar-card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .src-link {
+      color: var(--teal-dark);
+      text-decoration: underline;
+      text-decoration-color: rgba(14, 114, 124, 0.45);
+      text-underline-offset: 2px;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .src-link:hover {
+      color: var(--crimson);
+      text-decoration-color: var(--crimson);
+    }
+
     .page-foot {
       display: flex;
       justify-content: space-between;
@@ -810,6 +957,11 @@
 
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="zh"] .heritage-overview .ov-zh,
+    body[data-lang="zh"] .pillar-card p.zh-body {
+      padding-top: 0;
+      border-top: none;
+    }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .slash-both::before { content: " / "; opacity: 0.6; }
 
@@ -1192,6 +1344,71 @@
         margin-top: 2px;
       }
 
+      .heritage-top {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .heritage-top .photo-box img {
+        max-height: 185px;
+      }
+
+      .heritage-overview {
+        padding: 8px 10px;
+        gap: 6px;
+        font-size: 0.73rem;
+        line-height: 1.46;
+        border-left-width: 2.5px;
+      }
+
+      .meta-tags {
+        gap: 4px;
+      }
+
+      .meta-tag {
+        font-size: 0.59rem;
+        padding: 2px 7px;
+      }
+
+      .heritage-overview .ov-zh {
+        font-size: 0.72rem;
+        line-height: 1.5;
+        padding-top: 5px;
+      }
+
+      .pillar-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .pillar-card {
+        padding: 8px 10px;
+        border-top-width: 2.5px;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        line-height: 1.46;
+        gap: 4px;
+      }
+
+      .pillar-title {
+        font-size: 0.69rem;
+      }
+
+      .pillar-card p.zh-body {
+        font-size: 0.71rem;
+        line-height: 1.5;
+        padding-top: 4px;
+      }
+
+      .pillar-card ul {
+        gap: 3px;
+      }
+
+      .pillar-card ul li {
+        padding-left: 9px;
+      }
+
       .info-grid {
         grid-template-columns: 1fr;
         gap: 7px;
@@ -1428,8 +1645,8 @@
               <span class="toc-item-main">
                 <span class="num">04</span>
                 <span class="toc-item-text">
-                  <strong class="lang-vi">Toàn cảnh Vịnh Hạ Long</strong>
-                  <small class="lang-zh">下龙湾全景与海滨生活</small>
+                  <strong class="lang-vi">Cầu Ka Long</strong>
+                  <small class="lang-zh">卡龙桥：边城历史印记</small>
                 </span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
@@ -1438,8 +1655,8 @@
               <span class="toc-item-main">
                 <span class="num">05</span>
                 <span class="toc-item-text">
-                  <strong class="lang-vi">Nhịp sống trên vịnh ngọc</strong>
-                  <small class="lang-zh">碧波上的文旅律动</small>
+                  <strong class="lang-vi">Đền Xã Tắc</strong>
+                  <small class="lang-zh">社稷庙：守望故土文脉</small>
                 </span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
@@ -1448,8 +1665,8 @@
               <span class="toc-item-main">
                 <span class="num">06</span>
                 <span class="toc-item-text">
-                  <strong class="lang-vi">Bình minh &amp; làng chài</strong>
-                  <small class="lang-zh">晨雾与海上渔村</small>
+                  <strong class="lang-vi">Lễ hội Đình Trà Cổ</strong>
+                  <small class="lang-zh">茶古亭庙会：海滨非遗盛景</small>
                 </span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
@@ -1554,46 +1771,78 @@
       <section class="page" data-page="4">
         <div>
           <div class="eyebrow reveal d1">
-            <span class="lang-vi">Chương II</span>
-            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+            <span class="lang-vi">Chương II • Địa danh vùng biên</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章 • 边城地标</span>
           </div>
-          <h2 class="lang-vi reveal d2">Sắc Vàng Nắng Ấm Trên Kỳ Quan Thiên Nhiên</h2>
-          <div class="subtitle-zh lang-zh reveal d2">暖阳映照下的自然奇观</div>
+          <h2 class="lang-vi reveal d2">Cầu Ka Long: Nhịp Nối Ký Ức Vùng Biên</h2>
+          <div class="subtitle-zh lang-zh reveal d2">卡龙桥：连接边城记忆的石拱古桥</div>
           <div class="divider"></div>
 
-          <div class="split">
-            <div class="photo-box tilt-target reveal d3">
+          <div class="heritage-top reveal d3">
+            <div class="photo-box tilt-target">
               <div class="img-wrap">
                 <img
-                  src="halong-1.jpg"
-                  alt="Toàn cảnh Vịnh Hạ Long dưới nắng vàng"
+                  src="cau-ka-long.jpg"
+                  alt="Cầu Ka Long bắc qua dòng sông Ka Long, Móng Cái, Quảng Ninh"
                   class="zoomable"
-                  data-cap-vi="Toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc Vịnh Hạ Long. (Nguồn ảnh: iStock)"
-                  data-cap-zh="下龙湾全景：阳光洒在石灰岩岛屿上，与碧蓝海面及沿岸社区交相辉映。（图片来源：iStock）"
+                  data-cap-vi="Cầu Ka Long lúc bình minh trên sông Ka Long, Móng Cái, Quảng Ninh. (Nguồn ảnh: Kim Liên Travel)"
+                  data-cap-zh="晨曦中的卡龙桥，横跨广宁省芒街市卡龙河。（图片来源：Kim Liên Travel）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Góc nhìn toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc, nối liền với dải dân cư ven bờ. <em>(Nguồn ảnh: iStock)</em></span>
-                <span class="lang-zh">远眺下龙湾：石灰岩群岛倒映在湛蓝海面上，与沿岸居民区和谐相连。<em>（图片来源：iStock）</em></span>
+                <span class="lang-vi">Cầu Ka Long soi bóng trên dòng sông Ka Long. Nguồn: <a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a></span>
+                <span class="lang-zh">倒映在卡龙河上的卡龙桥。来源：<a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a></span>
               </p>
             </div>
-            <div class="text-col">
-              <div class="card-vi lang-vi reveal d4">
-                <span class="badge">Tiếng Việt</span>
-                <p>Hàng nghìn hòn đảo đá vôi lớn nhỏ vươn lên từ mặt vịnh tạo nên đường chân trời không đâu có được. Khi nắng chiếu nghiêng lên vách đá xanh rêu, cả vùng vịnh khoác lên vẻ đẹp vừa hùng vĩ vừa bình yên — nhắc chúng ta rằng giữa nhịp phát triển đô thị sôi động, việc giữ gìn nguyên vẹn vẻ đẹp của di sản thiên nhiên luôn là nền tảng bền vững nhất.</p>
+            <div class="heritage-overview">
+              <div class="meta-tags">
+                <span class="meta-tag"><span class="lang-vi">Móng Cái, Quảng Ninh</span><span class="lang-zh"><span class="sep-both"></span>广宁芒街</span></span>
+                <span class="meta-tag gold"><span class="lang-vi">Hệ thống sông ~109 km</span><span class="lang-zh"><span class="sep-both"></span>水系总长约109公里</span></span>
+                <span class="meta-tag"><span class="lang-vi">~60 km biên giới Việt – Trung</span><span class="lang-zh"><span class="sep-both"></span>约60公里界河</span></span>
               </div>
-              <div class="card-zh lang-zh reveal d5">
-                <span class="badge">简体中文</span>
-                <p>成百上千座石灰岩岛屿错落耸立于海湾之中，勾勒出独一无二的天际线。当斜阳暖暖洒向覆盖着绿意的岩壁，整片海湾兼备磅礴气势与宁静意境——提醒着我们，在城市蓬勃发展的同时，守护好自然遗产的原真之美，始终是最坚实的可持续发展根基。</p>
+              <p class="lang-vi">Nằm bên dòng sông Ka Long (gắn với hệ thống sông Bắc Luân – Ka Long bắt nguồn từ dãy Thập Vạn Đại Sơn, Quảng Tây, dài khoảng 109 km với ~60 km hạ lưu làm biên giới Việt – Trung), <strong>cầu Ka Long</strong> cùng cầu Hòa Bình là hai cây cầu quen thuộc bắc qua nhánh sông chảy giữa lòng Móng Cái.</p>
+              <p class="ov-zh lang-zh">卡龙桥横跨流经芒街市区的卡龙河支流。据 Kim Liên Travel 资料介绍，该流域（亦常与北仑河水系相联）发源于广西十万大山，全长约109公里，下游约60公里构成越中界河；卡龙桥与和平桥同为连接城区两岸的重要桥梁。</p>
+            </div>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pillar-card reveal d3">
+              <div class="pillar-title">
+                <span class="lang-vi">1. Nguồn gốc</span>
+                <span class="lang-zh"><span class="sep-both"></span>1. 历史渊源</span>
               </div>
+              <p class="lang-vi">Cây cầu mang tên chính dòng sông Ka Long – dòng chảy mang nguồn nước dồi dào, bồi đắp phù sa cho cả hai bờ Móng Cái (Việt Nam) và Đông Hưng (Trung Quốc). Kết cấu vòm đá ghép cổ kính được xây dựng vào khoảng giữa thế kỷ XX để đáp ứng nhu cầu đi lại, giao thương ngày càng nhộn nhịp nơi cửa ngõ Đông Bắc.</p>
+              <p class="zh-body lang-zh">桥名源自滋养两岸的卡龙河，充沛的河水常年为芒街（越南）与东兴（中国）带来丰饶沃土。古朴的石拱桥体建于20世纪中叶左右，旨在满足东北门户日益繁忙的通行与商贸需求。</p>
+            </div>
+
+            <div class="pillar-card gold reveal d4">
+              <div class="pillar-title">
+                <span class="lang-vi">2. Lịch sử biến động</span>
+                <span class="lang-zh"><span class="sep-both"></span>2. 历史变迁</span>
+              </div>
+              <ul class="lang-vi">
+                <li><strong>Qua nhiều thời kỳ lịch sử:</strong> Dòng sông và khu vực cầu chứng kiến bao biến chuyển của vùng biên từ thời chiến tranh, phân định lãnh thổ đến giai đoạn hòa bình, hợp tác.</li>
+                <li><strong>Chỉnh trang &amp; hiện đại hóa:</strong> Cầu được gìn giữ dáng vòm đá truyền thống, đồng thời nâng cấp lan can, cột đèn chiếu sáng, trở thành trục cảnh quan đô thị hai bờ.</li>
+                <li><strong>Mở rộng kết nối:</strong> Khi đô thị phát triển, cầu Hòa Bình xuất hiện san sẻ giao thông, còn cầu Ka Long càng nổi bật ở giá trị di sản và ngắm cảnh.</li>
+              </ul>
+              <p class="zh-body lang-zh">河流与古桥见证了边疆从战争、划界走向和平开放与友好合作的漫长历程。如今，桥体保留经典石拱风貌，同时修缮护栏与景观灯光；随着和平桥等新通道建成，卡龙桥愈发凸显其历史记忆与观光价值。</p>
+            </div>
+
+            <div class="pillar-card crimson reveal d5">
+              <div class="pillar-title">
+                <span class="lang-vi">3. Dấu ấn mang lại</span>
+                <span class="lang-zh"><span class="sep-both"></span>3. 文化印记</span>
+              </div>
+              <p class="lang-vi">Trong lòng người dân Móng Cái, dòng sông và cây cầu như hình ảnh “người mẹ” gắn liền với đời sống ấm no, phồn thịnh. Cầu là điểm check-in rực rỡ lúc bình minh, hoàng hôn và dịp Tết Nguyên Đán khi pháo hoa khai xuân rực sáng phía Đông Hưng — biểu trưng sinh động cho giao thoa văn hóa và tình hữu nghị Việt – Trung.</p>
+              <p class="zh-body lang-zh">在芒街百姓心中，河与桥宛如慈母般守护着两岸的安宁与富足。无论晨昏剪影，还是春节远眺东兴烟花盛放，卡龙桥都是最具代表性的打卡地标，生动诠释着越中边境文化交融与世代友好。</p>
             </div>
           </div>
         </div>
         <div class="page-foot">
           <span>
-            <span class="lang-vi">Sắc xanh kỳ quan</span>
-            <span class="lang-zh"><span class="sep-both"></span>碧湾奇观</span>
+            <span class="lang-vi">Dấu ấn Móng Cái – Quảng Ninh</span>
+            <span class="lang-zh"><span class="sep-both"></span>芒街—广宁印记</span>
           </span>
           <span>
             <span class="lang-vi">Trang 4 / 9</span>
@@ -1606,46 +1855,78 @@
       <section class="page" data-page="5">
         <div>
           <div class="eyebrow reveal d1">
-            <span class="lang-vi">Chương II</span>
-            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+            <span class="lang-vi">Chương II • Di tích lịch sử cấp Quốc gia</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章 • 国家级历史遗迹</span>
           </div>
-          <h2 class="lang-vi reveal d2">Nhịp Sống Du Lịch Trên Mặt Vịnh Ngọc</h2>
-          <div class="subtitle-zh lang-zh reveal d2">翡翠海湾上的文旅活力</div>
+          <h2 class="lang-vi reveal d2">Đền Xã Tắc: “Cột Mốc” Văn Hóa Nơi Địa Đầu</h2>
+          <div class="subtitle-zh lang-zh reveal d2">社稷庙：守望东北边疆的文化地标</div>
           <div class="divider"></div>
 
-          <div class="split">
-            <div class="photo-box tilt-target reveal d3">
+          <div class="heritage-top reveal d3">
+            <div class="photo-box tilt-target">
               <div class="img-wrap">
                 <img
-                  src="halong-2.jpg"
-                  alt="Tàu du lịch và thuyền buồm nâu trên Vịnh Hạ Long"
+                  src="den-xa-tac.jpg"
+                  alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh"
                   class="zoomable"
-                  data-cap-vi="Tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc. (Nguồn ảnh: iStock)"
-                  data-cap-zh="现代游船与传统棕帆并肩航行在翡翠色的下龙湾水域。（图片来源：iStock）"
+                  data-cap-vi="Cổng tam quan Đền Xã Tắc — Di tích lịch sử cấp Quốc gia. (Nguồn ảnh: Cổng TTĐT phường Móng Cái 1)"
+                  data-cap-zh="社稷庙三门——越南国家级历史遗迹。（图片来源：芒街1坊电子信息门户）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Những chuyến tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc bích. <em>(Nguồn ảnh: iStock)</em></span>
-                <span class="lang-zh">现代游船与传统棕帆船交织前行，映衬出澄澈的翡翠碧波。<em>（图片来源：iStock）</em></span>
+                <span class="lang-vi">Cổng tam quan cổ kính của Đền Xã Tắc. Nguồn: <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">Cổng TTĐT phường Móng Cái 1</a></span>
+                <span class="lang-zh">社稷庙古朴的三门建筑。来源：<a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">芒街1坊电子信息门户</a></span>
               </p>
             </div>
-            <div class="text-col">
-              <div class="card-vi lang-vi reveal d4">
-                <span class="badge">Tiếng Việt</span>
-                <p>Sự hòa quyện giữa những cánh buồm mang dáng dấp xưa và đoàn tàu du lịch tấp nập là hình ảnh rõ nét nhất về một Quảng Ninh mở cửa đón bạn bè năm châu. Mỗi du khách rời vịnh không chỉ mang theo bức ảnh đẹp, mà còn mang theo ấn tượng về sự hiếu khách, văn minh và ý thức bảo vệ môi trường biển của người dân đất mỏ.</p>
+            <div class="heritage-overview">
+              <div class="meta-tags">
+                <span class="meta-tag"><span class="lang-vi">Cuối TK XIII – đầu TK XIV</span><span class="lang-zh"><span class="sep-both"></span>13世纪末—14世纪初</span></span>
+                <span class="meta-tag gold"><span class="lang-vi">Cấp tỉnh: 2005</span><span class="lang-zh"><span class="sep-both"></span>省级遗迹：2005年</span></span>
+                <span class="meta-tag"><span class="lang-vi">Quốc gia: 04/11/2020</span><span class="lang-zh"><span class="sep-both"></span>国家级：2020年</span></span>
               </div>
-              <div class="card-zh lang-zh reveal d5">
-                <span class="badge">简体中文</span>
-                <p>古朴的棕帆与往来如织的现代游船相映成趣，生动展现出广宁面向世界、热情迎客的开放姿态。每一位离开海湾的旅客，带走的不仅是碧海蓝天的美丽影像，更铭记着广宁人民的淳朴好客、文明友善以及守护海洋生态的自觉行动。</p>
+              <p class="lang-vi">Hiện đền thờ ba pho tượng thánh: Thần chủ <strong>Xã Tắc Đại Vương</strong>, <strong>Cao Sơn Đại Vương</strong> và <strong>Hưng Nhượng Vương Trần Quốc Tảng</strong>. Ngôi đền tọa lạc tại khu Soáy Nguồn (phường Ka Long, TP Móng Cái cũ).</p>
+              <p class="ov-zh lang-zh">现庙内供奉三尊圣像：主神<strong>社稷大王</strong>、<strong>高山大王</strong>与<strong>兴让王陈国颡</strong>。古庙坐落于原芒街市卡龙坊 Soáy Nguồn 一带，香火绵延数百年。</p>
+            </div>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pillar-card reveal d3">
+              <div class="pillar-title">
+                <span class="lang-vi">1. Nguồn gốc</span>
+                <span class="lang-zh"><span class="sep-both"></span>1. 历史渊源</span>
               </div>
+              <p class="lang-vi">Theo sử sách chép lại, <strong>Đền Xã Tắc</strong> được xây dựng từ khoảng <strong>cuối thế kỷ XIII – đầu thế kỷ XIV</strong> để thờ thần Thành hoàng châu Móng Cái xưa là <strong>Xã Tắc Đại Vương</strong>. Ban đầu, ngôi đền nằm sát mép <strong>sông Thác Mang</strong>, gắn bó mật thiết với đời sống tín ngưỡng cư dân vùng biên.</p>
+              <p class="zh-body lang-zh">据史籍记载，<strong>社稷庙</strong>始建于<strong>13世纪末至14世纪初</strong>，最初用于供奉古代芒街州城隍<strong>社稷大王</strong>。古庙原址紧邻 <strong>Thác Mang 河</strong>畔，与边疆居民的信仰生活息息相关。</p>
+            </div>
+
+            <div class="pillar-card gold reveal d4">
+              <div class="pillar-title">
+                <span class="lang-vi">2. Lịch sử biến động</span>
+                <span class="lang-zh"><span class="sep-both"></span>2. 历史变迁</span>
+              </div>
+              <ul class="lang-vi">
+                <li><strong>Đầu thế kỷ XX:</strong> Một trận bão lớn gây sạt lở ngôi đền cũ sát mép sông; người dân đã di dời đền vào <strong>khu Soáy Nguồn</strong> như hiện nay.</li>
+                <li><strong>Nhiều lần trùng tu:</strong> Xây dựng lại trên nền cũ bằng sự công đức của nhân dân, tăng ni, phật tử cả nước.</li>
+                <li><strong>Năm 2005 &amp; 2020:</strong> Xếp hạng cấp tỉnh (2005); ngày <strong>04/11/2020</strong> xếp hạng <strong>Di tích lịch sử cấp Quốc gia</strong> (QĐ số 3238/QĐ-BVHTTDL).</li>
+              </ul>
+              <p class="zh-body lang-zh">20世纪初，强台风冲毁河岸旧庙，民众将其迁至如今的 Soáy Nguồn 一带，并依靠各地民众与僧俗捐助多次重修。<strong>2005年</strong>获评省级历史文化遗迹；<strong>2020年11月4日</strong>依据第3238/QĐ-BVHTTDL号决定晋升为<strong>国家级历史遗迹</strong>。</p>
+            </div>
+
+            <div class="pillar-card crimson reveal d5">
+              <div class="pillar-title">
+                <span class="lang-vi">3. Dấu ấn mang lại</span>
+                <span class="lang-zh"><span class="sep-both"></span>3. 文化印记</span>
+              </div>
+              <p class="lang-vi">Dù qua bao thăng trầm lịch sử, người dân vẫn không quên hương khói phụng thờ. Đền Xã Tắc không chỉ thu hút du khách tham quan, chiêm bái mà còn trở thành <strong>“cột mốc” vững bền khẳng định chủ quyền lãnh thổ Quốc gia</strong>, ghi dấu công lao ông cha trấn yên bờ cõi và nét văn hóa Việt Nam nơi biên cương.</p>
+              <p class="zh-body lang-zh">历经岁月沧桑，当地民众始终薪火相传。社稷庙不仅是人文参拜与旅游名胜，更成为<strong>守护国家领土主权的坚实文化“界碑”</strong>，铭刻先辈镇守边疆的功绩与越南东北门户的独特信仰传统。</p>
             </div>
           </div>
         </div>
         <div class="page-foot">
           <span>
-            <span class="lang-vi">Hội nhập &amp; Du lịch xanh</span>
-            <span class="lang-zh"><span class="sep-both"></span>开放融合与绿色旅游</span>
+            <span class="lang-vi">Di sản lịch sử – văn hóa</span>
+            <span class="lang-zh"><span class="sep-both"></span>历史文化遗产</span>
           </span>
           <span>
             <span class="lang-vi">Trang 5 / 9</span>
@@ -1658,46 +1939,78 @@
       <section class="page" data-page="6">
         <div>
           <div class="eyebrow reveal d1">
-            <span class="lang-vi">Chương II</span>
-            <span class="lang-zh"><span class="sep-both"></span>第二章</span>
+            <span class="lang-vi">Chương II • Di tích Quốc gia đặc biệt</span>
+            <span class="lang-zh"><span class="sep-both"></span>第二章 • 国家特殊遗迹</span>
           </div>
-          <h2 class="lang-vi reveal d2">Bình Minh Mờ Sương &amp; Hơi Thở Làng Chài</h2>
-          <div class="subtitle-zh lang-zh reveal d2">晨雾微光与海上渔村</div>
+          <h2 class="lang-vi reveal d2">Lễ Hội Đình Trà Cổ: Hồn Văn Hóa Miền Biển</h2>
+          <div class="subtitle-zh lang-zh reveal d2">茶古亭庙会：海滨古韵与非遗盛典</div>
           <div class="divider"></div>
 
-          <div class="split">
-            <div class="photo-box tilt-target reveal d3">
+          <div class="heritage-top reveal d3">
+            <div class="photo-box tilt-target">
               <div class="img-wrap">
                 <img
-                  src="halong-3.jpg"
-                  alt="Bình minh trên vịnh Hạ Long với bè nuôi trồng thủy sản"
+                  src="dinh-tra-co.jpg"
+                  alt="Đoàn múa rồng và đội trống rộn ràng trong Lễ hội Đình Trà Cổ năm 2024"
                   class="zoomable"
-                  data-cap-vi="Góc nhìn trên cao cụm bè nổi bình yên giữa nắng sớm trên vịnh Hạ Long. (Nguồn ảnh: Báo VnExpress)"
-                  data-cap-zh="俯瞰下龙湾晨曦：避风山湾轻拥着宁静的海上养殖排筏。（图片来源：VnExpress 报）"
+                  data-cap-vi="Múa rồng và đội trống trong Lễ hội truyền thống Đình Trà Cổ năm 2024. (Nguồn ảnh: Vũ Miền / VOV-Đông Bắc)"
+                  data-cap-zh="2024年茶古亭传统庙会上的舞龙与鼓队。（图片来源：Vũ Miền / 越南之声 VOV）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Từ góc nhìn trên cao, vùng vịnh kín gió ôm trọn cụm bè nổi của cư dân miền biển trong ánh nắng ban mai. <em>(Nguồn ảnh: Báo VnExpress)</em></span>
-                <span class="lang-zh">高空俯瞰，静谧的山湾在晨光中环抱着沿海渔民的浮排。<em>（图片来源：VnExpress 报）</em></span>
+                <span class="lang-vi">Lễ hội truyền thống Đình Trà Cổ năm 2024. Nguồn: <a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">Vũ Miền / VOV (Đài Tiếng nói Việt Nam)</a></span>
+                <span class="lang-zh">2024年茶古亭传统庙会现场。来源：<a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">越南之声 VOV</a></span>
               </p>
             </div>
-            <div class="text-col">
-              <div class="card-vi lang-vi reveal d4">
-                <span class="badge">Tiếng Việt</span>
-                <p>Ở góc máy yên ả này, Vịnh Hạ Long hiện lên không chỉ như điểm đến du lịch nổi tiếng mà còn là mái nhà gắn bó bao đời của ngư dân. Khi lớp sương sáng tan dần trên mặt nước lấp lánh, nhịp sống lao động lặng lẽ dưới chân núi đá gợi lên cảm giác thân thương, mộc mạc về con người Quảng Ninh cần cù và bền bỉ.</p>
+            <div class="heritage-overview">
+              <div class="meta-tags">
+                <span class="meta-tag"><span class="lang-vi">Di sản phi vật thể QG: 2019</span><span class="lang-zh"><span class="sep-both"></span>国家级非遗：2019</span></span>
+                <span class="meta-tag gold"><span class="lang-vi">Di tích QG đặc biệt: 2023</span><span class="lang-zh"><span class="sep-both"></span>国家特殊遗迹：2023</span></span>
+                <span class="meta-tag"><span class="lang-vi">Quy mô cấp thành phố</span><span class="lang-zh"><span class="sep-both"></span>市级年度盛会</span></span>
               </div>
-              <div class="card-zh lang-zh reveal d5">
-                <span class="badge">简体中文</span>
-                <p>在这片宁静的镜头里，下龙湾不仅是享誉世界的旅游胜地，更是沿海渔民世世代代相依的家园。随着晨雾在波光粼粼的海面上渐渐散去，石山脚下静谧的劳作身影，传递出广宁人民勤劳坚韧、质朴温暖的品格。</p>
+              <p class="lang-vi">Một trong những lễ hội dân gian tiêu biểu nơi địa đầu Đông Bắc Tổ quốc. Nổi bật với các nghi thức <strong>rước kiệu nghênh thần trên biển, Lễ Mộc Dục, rước mâm hoa quả &amp; cây đèn thần, rước “Ông Voi”, Lễ thỉnh sinh, Lễ An vị</strong> và phần thi chọn <strong>“Ông Voi”</strong> do 12 cai đám chăm sóc trong 1 năm.</p>
+              <p class="ov-zh lang-zh">越南东北沿海极具代表性的传统民俗盛会，涵盖<strong>海上迎神抬轿、沐浴礼、花果与神灯迎驾、“象公”（祭猪）巡游、请牲礼、安位礼</strong>以及由12名“Cai đám”（负责饲养祭猪的村民代表）精心饲养一年的<strong>“象公”评比</strong>。</p>
+            </div>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pillar-card reveal d3">
+              <div class="pillar-title">
+                <span class="lang-vi">1. Nguồn gốc</span>
+                <span class="lang-zh"><span class="sep-both"></span>1. 历史渊源</span>
               </div>
+              <p class="lang-vi"><strong>Lễ hội Đình Trà Cổ</strong> bắt nguồn từ tín ngưỡng truyền thống của cư dân ven biển Trà Cổ, nhằm <strong>tưởng nhớ công đức các bậc tiền nhân</strong> đã có công xây làng lập ấp, mở mang bờ cõi nơi cực Đông Bắc Tổ quốc. Phần thi “Ông Voi” (tên gọi tôn kính của lợn lễ) đòi hỏi 12 cai đám – những người đạo đức tốt, gia đình phương trưởng – nuôi dưỡng suốt 1 năm.</p>
+              <p class="zh-body lang-zh"><strong>茶古亭庙会</strong>源自当地沿海居民的传统信仰，旨在<strong>追念建村立业、开拓疆土的先辈功德</strong>。最具特色的“象公”评比须推选12位品行端正、家庭和睦的村民担任“Cai đám”（主祭代表），悉心饲养整整一年。</p>
+            </div>
+
+            <div class="pillar-card gold reveal d4">
+              <div class="pillar-title">
+                <span class="lang-vi">2. Lịch sử biến động</span>
+                <span class="lang-zh"><span class="sep-both"></span>2. 历史变迁</span>
+              </div>
+              <ul class="lang-vi">
+                <li><strong>Phục dựng gần 30 năm:</strong> Được phục hồi và duy trì thường niên với quy mô cấp thành phố (ghi nhận lễ hội năm 2024 ngày <strong>06/07/2024</strong>).</li>
+                <li><strong>Năm 2019:</strong> Lễ hội được vinh danh là <strong>Di sản văn hóa phi vật thể Quốc gia</strong>.</li>
+                <li><strong>Năm 2023:</strong> Đình Trà Cổ được xếp hạng <strong>Di tích cấp Quốc gia đặc biệt</strong>, gắn với quy hoạch mở rộng cảnh quan Khu du lịch quốc gia Trà Cổ.</li>
+              </ul>
+              <p class="zh-body lang-zh">该庙会已恢复举办<strong>近30年</strong>，保持市级年度规模（2024年盛会于<strong>7月6日</strong>举行）。<strong>2019年</strong>获评国家级非物质文化遗产；<strong>2023年</strong>茶古亭晋升<strong>国家特殊遗迹</strong>，并纳入茶古国家旅游区景观规划持续提升。</p>
+            </div>
+
+            <div class="pillar-card crimson reveal d5">
+              <div class="pillar-title">
+                <span class="lang-vi">3. Dấu ấn mang lại</span>
+                <span class="lang-zh"><span class="sep-both"></span>3. 文化印记</span>
+              </div>
+              <p class="lang-vi">Ông Voi có thân dài nhất, vòng cổ to nhất, đẹp và nặng nhất được chọn làm lễ vật tế thần, tôn vinh công sức của các cai đám và tinh thần cộng đồng bền chặt. Hai danh hiệu cấp Quốc gia khẳng định tầm vóc di sản, biến mỗi mùa lễ hội thành điểm nhấn du lịch văn hóa đặc sắc quảng bá vùng đất, con người Móng Cái – Quảng Ninh.</p>
+              <p class="zh-body lang-zh">体格最长、颈围最粗壮的“象公”会被选作祭品并表彰“Cai đám”的辛勤付出，凝聚起深厚的乡邻情谊。两项国家级荣誉确立了其遗产地位，使每届庙会成为向国内外展示芒街与广宁人文魅力的璀璨窗口。</p>
             </div>
           </div>
         </div>
         <div class="page-foot">
           <span>
-            <span class="lang-vi">Con người &amp; Biển cả</span>
-            <span class="lang-zh"><span class="sep-both"></span>人文与海洋</span>
+            <span class="lang-vi">Lễ hội &amp; Văn hóa dân gian</span>
+            <span class="lang-zh"><span class="sep-both"></span>传统节庆与民俗</span>
           </span>
           <span>
             <span class="lang-vi">Trang 6 / 9</span>
@@ -1781,10 +2094,10 @@
           </blockquote>
 
           <div class="lang-vi closing-text-vi">
-            Cảm ơn bạn đã lật mở trọn vẹn 9 trang của E-book <strong>“Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai”</strong>. Chúng mình mong rằng dù ở đâu, mỗi người khi nhắc về Quảng Ninh đều thấy ấm áp bởi nghĩa tình vùng mỏ và tự hào trước màu xanh bất tận của vịnh kỳ quan.
+            Cảm ơn bạn đã lật mở trọn vẹn 9 trang của E-book <strong>“Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai”</strong>. Chúng mình mong rằng dù ở đâu, mỗi người khi nhắc về Móng Cái và Quảng Ninh đều thấy ấm áp bởi nghĩa tình quê hương, tự hào trước di sản lịch sử và sắc xanh bất tận của biển đảo.
           </div>
           <div class="lang-zh closing-text-zh">
-            感谢您翻阅《<strong>广宁：迈向璀璨未来</strong>》全部9页内容。无论身在何处，愿每一个提起广宁的人，都能感受到矿区深厚的情谊，并为这片奇观碧湾感到由衷自豪。
+            感谢您翻阅《<strong>广宁：迈向璀璨未来</strong>》全部9页内容。无论身在何处，愿每一个提起芒街与广宁的人，都能感受到深厚的乡土情谊，并为这里悠久的文化遗产与碧海风光感到由衷自豪。
           </div>
 
           <div class="credits reveal d4">
@@ -1841,8 +2154,8 @@
                   <span class="lang-zh"><span class="sep-both"></span>手绘作品（<em>tranh-ve.jpg</em>）：Dương Thùy Linh、Phạm Anh Thư、Bùi Thị Huyền Trang（第二组）及 Phương Nhi 原创。</span>
                 </li>
                 <li>
-                  <span class="lang-vi"><strong>Ảnh Vịnh Hạ Long:</strong> <em>halong-1.jpg</em> (Trang 4) và <em>halong-2.jpg</em> (Trang 5) — nguồn <strong>iStock</strong>; <em>halong-3.jpg</em> (Trang 6) — nguồn <strong>Báo VnExpress</strong>.</span>
-                  <span class="lang-zh"><span class="sep-both"></span>下龙湾图片：<em>halong-1.jpg</em>（第4页）与 <em>halong-2.jpg</em>（第5页）来源 <strong>iStock</strong>；<em>halong-3.jpg</em>（第6页）来源 <strong>VnExpress 报</strong>。</span>
+                  <span class="lang-vi"><strong>Ảnh &amp; tư liệu Móng Cái – Quảng Ninh:</strong> <em>cau-ka-long.jpg</em> (<a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a>); <em>den-xa-tac.jpg</em> (<a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">Cổng TTĐT phường Móng Cái 1</a>); <em>dinh-tra-co.jpg</em> (<a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">Vũ Miền / VOV</a>).</span>
+                  <span class="lang-zh"><span class="sep-both"></span>芒街—广宁图片与文献：<em>cau-ka-long.jpg</em>（<a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a>）、<em>den-xa-tac.jpg</em>（<a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">芒街1坊电子门户</a>）、<em>dinh-tra-co.jpg</em>（<a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">越南之声 VOV</a>）。</span>
                 </li>
                 <li>
                   <span class="lang-vi"><strong>Tư liệu văn học:</strong> Tiểu thuyết <em>Vùng mỏ</em> – nhà văn Võ Huy Tâm (văn học hiện đại Việt Nam về người thợ mỏ Quảng Ninh).</span>
@@ -1850,8 +2163,8 @@
                 </li>
               </ul>
               <p class="info-note">
-                <span class="lang-vi">Sử dụng phục vụ học tập, dự thi phi thương mại; đã ghi rõ nguồn đơn vị phát hành ảnh kèm hồ sơ nộp bài của lớp.</span>
-                <span class="lang-zh"><span class="sep-both"></span>仅用于学习与非商业参赛展示，已注明图片来源并附于班级参赛档案。</span>
+                <span class="lang-vi">Sử dụng phục vụ học tập, dự thi phi thương mại; giữ nguyên dấu nhận diện/logo của đơn vị phát hành ảnh và dẫn đường link gốc đầy đủ.</span>
+                <span class="lang-zh"><span class="sep-both"></span>仅用于学习与非商业参赛展示；保留原发布方标识并完整附上原始来源链接。</span>
               </p>
             </div>
 
