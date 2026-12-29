@@ -143,7 +143,7 @@
 
     .progress-bar {
       height: 100%;
-      width: 12.5%;
+      width: 11.11%;
       background: linear-gradient(90deg, var(--gold), var(--teal));
       transition: width 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
@@ -481,6 +481,12 @@
       margin-top: 12px;
     }
 
+    .toc-item-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #fffdf7 0%, #f4fbfb 100%);
+      border-color: #d6c396;
+    }
+
     .toc-item {
       touch-action: manipulation;
       border: 1px solid var(--border);
@@ -512,6 +518,7 @@
     .page.active .toc-item:nth-child(4) { animation-delay: 1.00s; }
     .page.active .toc-item:nth-child(5) { animation-delay: 1.14s; }
     .page.active .toc-item:nth-child(6) { animation-delay: 1.28s; }
+    .page.active .toc-item:nth-child(7) { animation-delay: 1.42s; }
 
     .toc-item .num {
       font-family: 'Playfair Display', serif;
@@ -672,6 +679,121 @@
       border-radius: 8px;
       font-size: 0.88rem;
       line-height: 1.65;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .info-card.gold-top {
+      border-top-color: var(--gold);
+    }
+
+    .info-card.full {
+      grid-column: 1 / -1;
+      border-top-color: var(--crimson);
+      background: linear-gradient(135deg, #fffdf8 0%, #f6fbfb 100%);
+    }
+
+    .info-card h3 {
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 7px;
+      line-height: 1.35;
+    }
+
+    .info-card.gold-top h3 {
+      color: #8c6514;
+    }
+
+    .info-card.full h3 {
+      color: #8f2d27;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .info-note {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.46;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .member-chip {
+      background: #fff;
+      border: 1px solid #e5dcc8;
+      border-left: 2.5px solid var(--teal);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.77rem;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .member-chip.lead {
+      border-left-color: var(--gold);
+      background: #fffdf5;
+    }
+
+    .member-chip strong {
+      font-weight: 600;
+      color: var(--teal-dark);
+      display: block;
+    }
+
+    .member-chip small {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .p9-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
     }
 
     .page-foot {
@@ -1070,6 +1192,61 @@
         margin-top: 2px;
       }
 
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-bottom: 7px;
+      }
+
+      .info-card {
+        padding: 8px 9px;
+        border-radius: 6px;
+        border-top-width: 2.5px;
+        font-size: 0.71rem;
+        line-height: 1.44;
+      }
+
+      .info-card h3 {
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+      }
+
+      .info-list {
+        gap: 4px;
+      }
+
+      .info-list li {
+        padding-left: 10px;
+      }
+
+      .info-note {
+        margin-top: 5px;
+        padding-top: 5px;
+        font-size: 0.64rem;
+        line-height: 1.38;
+      }
+
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .member-chip {
+        padding: 4px 6px;
+        font-size: 0.65rem;
+        line-height: 1.26;
+        border-radius: 5px;
+      }
+
+      .member-chip small {
+        font-size: 0.58rem;
+      }
+
+      .p9-actions {
+        margin-top: 7px;
+      }
+
       .page-foot {
         margin-top: 9px;
         padding-top: 6px;
@@ -1297,6 +1474,16 @@
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
             </button>
+            <button class="toc-item toc-item-full" onclick="goToPage(9)">
+              <span class="toc-item-main">
+                <span class="num">09</span>
+                <span class="toc-item-text">
+                  <strong class="lang-vi">Nguồn tư liệu, Công cụ số/AI &amp; Phân công Tổ 2</strong>
+                  <small class="lang-zh">参考资料、数字/AI工具与第二组分工</small>
+                </span>
+              </span>
+              <span class="toc-arrow" aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
         <div class="page-foot">
@@ -1305,8 +1492,8 @@
             <span class="lang-zh"><span class="sep-both"></span>广宁：迈向璀璨未来</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 2 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 2 / 8 页</span>
+            <span class="lang-vi">Trang 2 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 2 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1329,14 +1516,14 @@
                   src="tranh-ve.jpg"
                   alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai"
                   class="zoomable"
-                  data-cap-vi="Tranh vẽ tay: “Quảng Ninh vươn mình rạng rỡ tương lai” — Tổ 2 (Dương Linh, Anh Thư, Bùi Trang, Phương Nhi), Lớp 10A11, Trường THPT Trần Phú."
-                  data-cap-zh="手绘作品：《广宁：迈向璀璨未来》—— 陈富高中 10A11班 第二组（Dương Linh、Anh Thư、Bùi Trang、Phương Nhi）。"
+                  data-cap-vi="Tranh vẽ tay: “Quảng Ninh vươn mình rạng rỡ tương lai” — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) &amp; Phương Nhi, Lớp 10A11, Trường THPT Trần Phú."
+                  data-cap-zh="手绘作品：《广宁：迈向璀璨未来》—— 陈富高中 10A11班 第二组（Dương Thùy Linh、Phạm Anh Thư、Bùi Thị Huyền Trang）及 Phương Nhi。"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Tác phẩm vẽ tay: <em>“Quảng Ninh vươn mình rạng rỡ tương lai”</em> — Tổ 2 (Dương Linh, Anh Thư, Bùi Trang, Phương Nhi), 10A11.</span>
-                <span class="lang-zh">手绘作品：《广宁：迈向璀璨未来》—— 第二组（Dương Linh、Anh Thư、Bùi Trang、Phương Nhi），10A11班。</span>
+                <span class="lang-vi">Tác phẩm vẽ tay: <em>“Quảng Ninh vươn mình rạng rỡ tương lai”</em> — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) &amp; Phương Nhi, 10A11.</span>
+                <span class="lang-zh">手绘作品：《广宁：迈向璀璨未来》—— 第二组（Dương Thùy Linh、Phạm Anh Thư、Bùi Thị Huyền Trang）及 Phương Nhi，10A11班。</span>
               </p>
             </div>
             <div class="text-col">
@@ -1357,8 +1544,8 @@
             <span class="lang-zh"><span class="sep-both"></span>数字化手绘作品</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 3 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 3 / 8 页</span>
+            <span class="lang-vi">Trang 3 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 3 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1381,14 +1568,14 @@
                   src="halong-1.jpg"
                   alt="Toàn cảnh Vịnh Hạ Long dưới nắng vàng"
                   class="zoomable"
-                  data-cap-vi="Toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc Vịnh Hạ Long."
-                  data-cap-zh="下龙湾全景：阳光洒在石灰岩岛屿上，与碧蓝海面及沿岸社区交相辉映。"
+                  data-cap-vi="Toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc Vịnh Hạ Long. (Nguồn ảnh: iStock)"
+                  data-cap-zh="下龙湾全景：阳光洒在石灰岩岛屿上，与碧蓝海面及沿岸社区交相辉映。（图片来源：iStock）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Góc nhìn toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc, nối liền với dải dân cư ven bờ.</span>
-                <span class="lang-zh">远眺下龙湾：石灰岩群岛倒映在湛蓝海面上，与沿岸居民区和谐相连。</span>
+                <span class="lang-vi">Góc nhìn toàn cảnh các đảo đá vôi soi bóng xuống làn nước xanh biếc, nối liền với dải dân cư ven bờ. <em>(Nguồn ảnh: iStock)</em></span>
+                <span class="lang-zh">远眺下龙湾：石灰岩群岛倒映在湛蓝海面上，与沿岸居民区和谐相连。<em>（图片来源：iStock）</em></span>
               </p>
             </div>
             <div class="text-col">
@@ -1409,8 +1596,8 @@
             <span class="lang-zh"><span class="sep-both"></span>碧湾奇观</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 4 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 4 / 8 页</span>
+            <span class="lang-vi">Trang 4 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 4 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1433,14 +1620,14 @@
                   src="halong-2.jpg"
                   alt="Tàu du lịch và thuyền buồm nâu trên Vịnh Hạ Long"
                   class="zoomable"
-                  data-cap-vi="Tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc."
-                  data-cap-zh="现代游船与传统棕帆并肩航行在翡翠色的下龙湾水域。"
+                  data-cap-vi="Tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc. (Nguồn ảnh: iStock)"
+                  data-cap-zh="现代游船与传统棕帆并肩航行在翡翠色的下龙湾水域。（图片来源：iStock）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Những chuyến tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc bích.</span>
-                <span class="lang-zh">现代游船与传统棕帆船交织前行，映衬出澄澈的翡翠碧波。</span>
+                <span class="lang-vi">Những chuyến tàu du lịch hiện đại song hành cùng cánh buồm nâu truyền thống giữa màu nước xanh ngọc bích. <em>(Nguồn ảnh: iStock)</em></span>
+                <span class="lang-zh">现代游船与传统棕帆船交织前行，映衬出澄澈的翡翠碧波。<em>（图片来源：iStock）</em></span>
               </p>
             </div>
             <div class="text-col">
@@ -1461,8 +1648,8 @@
             <span class="lang-zh"><span class="sep-both"></span>开放融合与绿色旅游</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 5 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 5 / 8 页</span>
+            <span class="lang-vi">Trang 5 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 5 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1485,14 +1672,14 @@
                   src="halong-3.jpg"
                   alt="Bình minh trên vịnh Hạ Long với bè nuôi trồng thủy sản"
                   class="zoomable"
-                  data-cap-vi="Góc nhìn trên cao cụm bè nổi bình yên giữa nắng sớm trên vịnh Hạ Long."
-                  data-cap-zh="俯瞰下龙湾晨曦：避风山湾轻拥着宁静的海上养殖排筏。"
+                  data-cap-vi="Góc nhìn trên cao cụm bè nổi bình yên giữa nắng sớm trên vịnh Hạ Long. (Nguồn ảnh: Báo VnExpress)"
+                  data-cap-zh="俯瞰下龙湾晨曦：避风山湾轻拥着宁静的海上养殖排筏。（图片来源：VnExpress 报）"
                   onerror="handleImgErr(this)"
                 />
               </div>
               <p class="caption">
-                <span class="lang-vi">Từ góc nhìn trên cao, vùng vịnh kín gió ôm trọn cụm bè nổi của cư dân miền biển trong ánh nắng ban mai.</span>
-                <span class="lang-zh">高空俯瞰，静谧的山湾在晨光中环抱着沿海渔民的浮排。</span>
+                <span class="lang-vi">Từ góc nhìn trên cao, vùng vịnh kín gió ôm trọn cụm bè nổi của cư dân miền biển trong ánh nắng ban mai. <em>(Nguồn ảnh: Báo VnExpress)</em></span>
+                <span class="lang-zh">高空俯瞰，静谧的山湾在晨光中环抱着沿海渔民的浮排。<em>（图片来源：VnExpress 报）</em></span>
               </p>
             </div>
             <div class="text-col">
@@ -1513,8 +1700,8 @@
             <span class="lang-zh"><span class="sep-both"></span>人文与海洋</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 6 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 6 / 8 页</span>
+            <span class="lang-vi">Trang 6 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 6 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1567,8 +1754,8 @@
             <span class="lang-zh"><span class="sep-both"></span>经典书评</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 7 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 7 / 8 页</span>
+            <span class="lang-vi">Trang 7 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 7 / 9 页</span>
           </span>
         </div>
       </section>
@@ -1594,27 +1781,27 @@
           </blockquote>
 
           <div class="lang-vi closing-text-vi">
-            Cảm ơn bạn đã lật mở trọn vẹn 8 trang của E-book <strong>“Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai”</strong>. Chúng mình mong rằng dù ở đâu, mỗi người khi nhắc về Quảng Ninh đều thấy ấm áp bởi nghĩa tình vùng mỏ và tự hào trước màu xanh bất tận của vịnh kỳ quan.
+            Cảm ơn bạn đã lật mở trọn vẹn 9 trang của E-book <strong>“Quảng Ninh – Vươn Mình Rạng Rỡ Tương Lai”</strong>. Chúng mình mong rằng dù ở đâu, mỗi người khi nhắc về Quảng Ninh đều thấy ấm áp bởi nghĩa tình vùng mỏ và tự hào trước màu xanh bất tận của vịnh kỳ quan.
           </div>
           <div class="lang-zh closing-text-zh">
-            感谢您翻阅《<strong>广宁：迈向璀璨未来</strong>》全部8页内容。无论身在何处，愿每一个提起广宁的人，都能感受到矿区深厚的情谊，并为这片奇观碧湾感到由衷自豪。
+            感谢您翻阅《<strong>广宁：迈向璀璨未来</strong>》全部9页内容。无论身在何处，愿每一个提起广宁的人，都能感受到矿区深厚的情谊，并为这片奇观碧湾感到由衷自豪。
           </div>
 
           <div class="credits reveal d4">
             <div>
-              <span class="lang-vi"><strong>Nhóm tác giả:</strong><br />Tổ 2 – Lớp 10A11</span>
-              <span class="lang-zh zh-credit"><strong>创作团队：</strong>10A11班 第二组</span>
+              <span class="lang-vi"><strong>Nhóm tác giả:</strong><br />Tổ 2 – Lớp 10A11 (12 thành viên)</span>
+              <span class="lang-zh zh-credit"><strong>创作团队：</strong>10A11班 第二组（12名成员）</span>
             </div>
             <div>
-              <span class="lang-vi"><strong>Đơn vị:</strong><br />Trường THPT Trần Phú<br />Quảng Ninh, 2026</span>
-              <span class="lang-zh zh-credit"><strong>学校：</strong>陈富高中（广宁，2026）</span>
+              <span class="lang-vi"><strong>Đơn vị:</strong><br />Trường THPT Trần Phú<br />Móng Cái 2, Quảng Ninh, 2026</span>
+              <span class="lang-zh zh-credit"><strong>学校：</strong>陈富高中（芒街2坊，广宁，2026）</span>
             </div>
           </div>
 
           <div class="reveal d5">
-            <button class="cover-cta" onclick="goToPage(1)">
-              ↺ <span class="lang-vi">Xem lại từ trang bìa</span>
-              <span class="lang-zh"><span class="sep-both"></span>返回封面</span>
+            <button class="cover-cta" onclick="goToPage(9)">
+              <span class="lang-vi">Nguồn tư liệu &amp; Thực hiện</span>
+              <span class="lang-zh"><span class="sep-both"></span>资料来源与分工</span> →
             </button>
           </div>
         </div>
@@ -1625,8 +1812,120 @@
             <span class="lang-zh"><span class="sep-both"></span>封底</span>
           </span>
           <span>
-            <span class="lang-vi">Trang 8 / 8</span>
-            <span class="lang-zh"><span class="slash-both"></span>第 8 / 8 页</span>
+            <span class="lang-vi">Trang 8 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 8 / 9 页</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- TRANG 9: NGUỒN TƯ LIỆU, CÔNG CỤ SỐ/AI & PHÂN CÔNG -->
+      <section class="page" data-page="9">
+        <div>
+          <div class="eyebrow reveal d1">
+            <span class="lang-vi">Minh bạch &amp; Bản quyền</span>
+            <span class="lang-zh"><span class="sep-both"></span>资料与分工</span>
+          </div>
+          <h2 class="lang-vi reveal d2">Nguồn Tư Liệu, Công Cụ Số/AI &amp; Phân Công</h2>
+          <div class="subtitle-zh lang-zh reveal d2">参考资料、数字/AI工具与创作分工</div>
+          <div class="divider"></div>
+
+          <div class="info-grid">
+            <div class="info-card reveal d3">
+              <h3>
+                <span class="lang-vi">1. Nguồn hình ảnh &amp; Tư liệu tham khảo</span>
+                <span class="lang-zh"><span class="sep-both"></span>1. 图片与文献来源</span>
+              </h3>
+              <ul class="info-list">
+                <li>
+                  <span class="lang-vi"><strong>Tranh vẽ tay chủ đạo</strong> (<em>tranh-ve.jpg</em>): Sáng tác gốc của Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) &amp; Phương Nhi (10A11).</span>
+                  <span class="lang-zh"><span class="sep-both"></span>手绘作品（<em>tranh-ve.jpg</em>）：Dương Thùy Linh、Phạm Anh Thư、Bùi Thị Huyền Trang（第二组）及 Phương Nhi 原创。</span>
+                </li>
+                <li>
+                  <span class="lang-vi"><strong>Ảnh Vịnh Hạ Long:</strong> <em>halong-1.jpg</em> (Trang 4) và <em>halong-2.jpg</em> (Trang 5) — nguồn <strong>iStock</strong>; <em>halong-3.jpg</em> (Trang 6) — nguồn <strong>Báo VnExpress</strong>.</span>
+                  <span class="lang-zh"><span class="sep-both"></span>下龙湾图片：<em>halong-1.jpg</em>（第4页）与 <em>halong-2.jpg</em>（第5页）来源 <strong>iStock</strong>；<em>halong-3.jpg</em>（第6页）来源 <strong>VnExpress 报</strong>。</span>
+                </li>
+                <li>
+                  <span class="lang-vi"><strong>Tư liệu văn học:</strong> Tiểu thuyết <em>Vùng mỏ</em> – nhà văn Võ Huy Tâm (văn học hiện đại Việt Nam về người thợ mỏ Quảng Ninh).</span>
+                  <span class="lang-zh"><span class="sep-both"></span>文学参考：武辉心小说《矿区》（Vùng mỏ），反映广宁矿工生活与精神。</span>
+                </li>
+              </ul>
+              <p class="info-note">
+                <span class="lang-vi">Sử dụng phục vụ học tập, dự thi phi thương mại; đã ghi rõ nguồn đơn vị phát hành ảnh kèm hồ sơ nộp bài của lớp.</span>
+                <span class="lang-zh"><span class="sep-both"></span>仅用于学习与非商业参赛展示，已注明图片来源并附于班级参赛档案。</span>
+              </p>
+            </div>
+
+            <div class="info-card gold-top reveal d4">
+              <h3>
+                <span class="lang-vi">2. Công cụ số &amp; AI hỗ trợ</span>
+                <span class="lang-zh"><span class="sep-both"></span>2. 数字与AI辅助工具</span>
+              </h3>
+              <ul class="info-list">
+                <li>
+                  <span class="lang-vi"><strong>Gemini (AI):</strong> Hỗ trợ gợi ý bố cục, biên tập song ngữ Việt – Trung, tạo nền ảnh bìa <em>bia.png</em> (từ tranh gốc <em>tranh-ve.jpg</em>) và hỗ trợ mã HTML/CSS/JS.</span>
+                  <span class="lang-zh"><span class="sep-both"></span><strong>Gemini（AI）：</strong>辅助框架设计、越中双语润色、封面配图设计（基于手绘原稿）及网页代码编写。</span>
+                </li>
+                <li>
+                  <span class="lang-vi"><strong>GitHub Pages:</strong> Lưu trữ, xuất bản E-book dạng web tĩnh để truy cập ổn định trên điện thoại và máy tính.</span>
+                  <span class="lang-zh"><span class="sep-both"></span><strong>GitHub Pages：</strong>托管发布静态电子画册网页，便于手机与电脑访问。</span>
+                </li>
+                <li>
+                  <span class="lang-vi"><strong>Mã QR tĩnh:</strong> Tạo từ đường link <em>github.io</em> chính thức phục vụ tra cứu và chấm thi.</span>
+                  <span class="lang-zh"><span class="sep-both"></span><strong>静态二维码：</strong>由正式网页链接生成，方便评委扫码查阅。</span>
+                </li>
+              </ul>
+              <p class="info-note">
+                <span class="lang-vi">Theo Kế hoạch số 246-KH/ĐTN-TP: Học sinh đã tự kiểm tra, chỉnh sửa và chịu trách nhiệm về nội dung cuối cùng; AI chỉ đóng vai trò hỗ trợ.</span>
+                <span class="lang-zh"><span class="sep-both"></span>说明：学生已审核确认最终内容，AI仅作辅助工具，不替代学生原创。</span>
+              </p>
+            </div>
+
+            <div class="info-card full reveal d5">
+              <h3>
+                <span class="lang-vi">3. Thành viên &amp; Phân công — Tổ 2, Lớp 10A11 (12 thành viên)</span>
+                <span class="lang-zh"><span class="sep-both"></span>3. 成员与分工 — 陈富高中 10A11班 第二组（12名成员）</span>
+              </h3>
+              <ul class="info-list">
+                <li>
+                  <span class="lang-vi"><strong>Vẽ tranh chủ đạo:</strong> Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) phối hợp cùng Phương Nhi (10A11).</span>
+                  <span class="lang-zh"><span class="sep-both"></span><strong>主视觉手绘：</strong>Dương Thùy Linh、Phạm Anh Thư、Bùi Thị Huyền Trang（第二组）及 Phương Nhi（10A11班）。</span>
+                </li>
+                <li>
+                  <span class="lang-vi"><strong>Số hóa &amp; dựng E-book:</strong> Phạm Đức Duy (biên tập song ngữ Việt – Trung, thiết kế web lật trang, GitHub Pages &amp; mã QR).</span>
+                  <span class="lang-zh"><span class="sep-both"></span><strong>数字化与网页制作：</strong>Phạm Đức Duy（越中双语编辑、翻页电子书设计、GitHub 发布与二维码）。</span>
+                </li>
+              </ul>
+              <div class="member-grid">
+                <div class="member-chip"><strong>1. Nguyễn Thực Vương</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip"><strong>2. Hoàng Hà My</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip lead"><strong>3. Dương Thùy Linh</strong><small><span class="lang-vi">Vẽ tranh chính</span><span class="lang-zh"><span class="sep-both"></span>主创绘画</span></small></div>
+                <div class="member-chip"><strong>4. Vy Duy Anh</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip lead"><strong>5. Phạm Anh Thư</strong><small><span class="lang-vi">Vẽ tranh chính</span><span class="lang-zh"><span class="sep-both"></span>主创绘画</span></small></div>
+                <div class="member-chip lead"><strong>6. Bùi Thị Huyền Trang</strong><small><span class="lang-vi">Vẽ tranh chính</span><span class="lang-zh"><span class="sep-both"></span>主创绘画</span></small></div>
+                <div class="member-chip"><strong>7. Lưu Quốc Trường</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip lead"><strong>8. Phạm Đức Duy</strong><small><span class="lang-vi">Web • Song ngữ</span><span class="lang-zh"><span class="sep-both"></span>网页双语</span></small></div>
+                <div class="member-chip"><strong>9. Nguyễn Vy Thế Ngọc</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip"><strong>10. Vũ Huyền Trang</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip"><strong>11. Nguyễn Tuấn Anh</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+                <div class="member-chip"><strong>12. Đinh Thị Hà Anh</strong><small><span class="lang-vi">Thành viên</span><span class="lang-zh"><span class="sep-both"></span>成员</span></small></div>
+              </div>
+              <div class="p9-actions">
+                <button class="cover-cta" onclick="goToPage(1)">
+                  ↺ <span class="lang-vi">Xem lại từ trang bìa</span>
+                  <span class="lang-zh"><span class="sep-both"></span>返回封面</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-foot">
+          <span>
+            <span class="lang-vi">Hồ sơ E-book • Tổ 2 – 10A11</span>
+            <span class="lang-zh"><span class="sep-both"></span>资料与分工 • 第二组</span>
+          </span>
+          <span>
+            <span class="lang-vi">Trang 9 / 9</span>
+            <span class="lang-zh"><span class="slash-both"></span>第 9 / 9 页</span>
           </span>
         </div>
       </section>
